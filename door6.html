@@ -1,1 +1,175 @@
-
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key Six</title>
+<style>
+:root{--bg:#f4efe6;--ink:#2a2622;--muted:#7a7068;--card:#fffaf0;--accent:#9a5b2e;--line:#d9cdb9;--miss:#d9d1c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181c;--ink:#ece6da;--muted:#9a948a;--card:#1e2328;--accent:#e0a86a;--line:#343b42;--miss:#2b3138}}
+:root[data-theme="dark"]{--bg:#15181c;--ink:#ece6da;--muted:#9a948a;--card:#1e2328;--accent:#e0a86a;--line:#343b42;--miss:#2b3138}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+main{max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+h1{font-weight:normal;letter-spacing:.3em;text-transform:uppercase;font-size:1rem;text-align:center;color:var(--muted);margin:0 0 2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.5rem}
+.verse{font-style:italic;text-align:center;margin:0 0 1.25rem}
+.count{display:flex;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.key{width:2.4rem;height:2.4rem;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.95rem}
+.key.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.hint{text-align:center;color:var(--muted);font-size:.95rem;margin-top:.6rem}
+#g{display:grid;grid-template-columns:repeat(9,1fr);max-width:22rem;margin:1.25rem auto;border-radius:8px;overflow:hidden}
+.c{aspect-ratio:1/1;position:relative;background:var(--bg)}
+.c.w{background:#3a3f4a}
+.c.f{background:#232830}
+.c.t::after{content:"";position:absolute;inset:26%;border:2px dashed #5fd68a;border-radius:50%}
+.pr{position:absolute;inset:12%;border-radius:4px;background:linear-gradient(90deg,transparent 42%,#d94a4a 42% 58%,transparent 58%),linear-gradient(transparent 42%,#d94a4a 42% 58%,transparent 58%),#e0a86a}
+.pr.on{background:linear-gradient(90deg,transparent 42%,#2f8f5a 42% 58%,transparent 58%),linear-gradient(transparent 42%,#2f8f5a 42% 58%,transparent 58%),#9be3b5;box-shadow:0 0 8px #5fd68a}
+.pl{position:absolute;inset:14%;border-radius:50%;background:#e8e2d4;border-top:6px solid #d94a4a;box-sizing:border-box}
+.pad{display:grid;grid-template-columns:repeat(3,3.6rem);gap:.4rem;justify-content:center;margin-top:.6rem}
+.pad button{font-family:Arial,sans-serif;font-size:1.2rem;padding:.65rem 0;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.row{display:flex;gap:.5rem;justify-content:center;margin-top:.9rem}
+.row button{font-family:inherit;font-size:1rem;padding:.5rem 1rem;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;touch-action:manipulation}
+.cnt{text-align:center;color:var(--muted);font-size:.9rem}
+#win{display:none;text-align:center}
+#win p{margin:.6rem 0}
+#play{display:none}
+@keyframes fi6{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#play.show{display:block;animation:fi6 1.4s ease both}
+#ld{margin:.5rem 0}
+.lr{display:flex;gap:.4rem;justify-content:center;margin:.4rem 0}
+.lr span{width:2.6rem;height:2.9rem;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-size:1.3rem;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.lr.end span{border:2px solid var(--accent);color:var(--accent)}
+.lr span.ch{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.lgap{text-align:center;color:var(--muted);letter-spacing:.4em;margin:.2rem 0}
+.lrow{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+#la{width:8rem;text-align:center;font-size:1.2rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit}
+.lrow button{font-family:inherit;font-size:1rem;padding:.55rem 1.1rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+.lrow button.g{background:none;color:var(--muted);border-color:var(--line)}
+.lrow button:disabled{opacity:.4}
+#lm{min-height:1.4rem;text-align:center;color:var(--muted);font-style:italic;margin-top:.9rem}
+</style>
+</head>
+<body>
+<main>
+<div class="count" aria-label="Keys found">
+<div class="key on">1</div><div class="key on">2</div><div class="key on">3</div><div class="key on">4</div><div class="key on">5</div><div class="key on">6</div>
+</div>
+<h1>The Sixth Key</h1>
+<div class="card" id="ladder">
+<p class="verse">From the coldest word to the warmest, there is a ladder of words.<br>Each rung changes one letter only, and every rung must be a real word.<br>No rung may be used twice.</p>
+<div id="ld"></div>
+<div class="lrow"><input id="la" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Next rung"><button id="lg">Step</button><button class="g" id="lu">Undo</button></div>
+<div id="lm"></div>
+</div>
+<div class="card" id="play">
+<p class="verse">Four presents sit in the wrong places, and four marked spots wait for them.<br>You may only push a present, never pull it, and never two at once.<br>A present pushed into a corner is gone for good.</p>
+<div id="g"></div>
+<div class="cnt" id="cnt"></div>
+<div class="pad"><button class="u" data-d="u" aria-label="Up">&#9650;</button><button class="l" data-d="l" aria-label="Left">&#9664;</button><button class="d" data-d="d" aria-label="Down">&#9660;</button><button class="r" data-d="r" aria-label="Right">&#9654;</button></div>
+<div class="row"><button id="un">Undo</button><button id="rs">Begin again</button></div>
+</div>
+<div class="card" id="win">
+<p style="font-size:1.4rem">Key six is yours: 0</p>
+<p>All six keys are in your hand. The last door is close.</p>
+<p class="hint">Hold them in the order you found them. A final door will open just before you leave.</p>
+<style>@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.info{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--line);animation:fi 1.6s ease .6s both}.info p{font-style:italic;margin:.7rem 0}</style>
+<div class="info"><p>A king once cursed his garden of roses so that no eye might see it, by day or by night. In his anger he forgot the hour that lies between, and so it blushes still.</p><p>Two lovers who were never meant to be, a king who is said never to have died, and the knights who followed him: they wait in paint, in a house on a rock above the river, as they have for centuries.</p><p>The man who stood on all fourteen of the highest summits on earth keeps his museum in a castle at the town’s edge.</p></div>
+</div>
+</main>
+<script>
+(function(){
+var L=["#########","#   ##  #","#     . #","#  #$$$$#","#. #   .#","## # @ ##","##. # # #","#########"];
+var R=L.length,C=L[0].length,walls={},goals={},boxes,player,stack,moves,done=false;
+function k(r,c){return r+","+c}
+function load(){
+boxes={};stack=[];moves=0;
+for(var r=0;r<R;r++)for(var c=0;c<C;c++){
+var ch=L[r].charAt(c);
+if(ch==="#")walls[k(r,c)]=1;
+if(ch===".")goals[k(r,c)]=1;
+if(ch==="$")boxes[k(r,c)]=1;
+if(ch==="@")player=[r,c];
+}
+draw();
+}
+var g=document.getElementById("g"),cells=[];
+for(var i=0;i<R*C;i++){var d=document.createElement("div");d.className="c";cells.push(d);g.appendChild(d)}
+function draw(){
+for(var r=0;r<R;r++)for(var c=0;c<C;c++){
+var e=cells[r*C+c],key=k(r,c);
+e.className="c "+(walls[key]?"w":"f")+(goals[key]?" t":"");
+e.innerHTML="";
+if(boxes[key]){var p=document.createElement("div");p.className="pr"+(goals[key]?" on":"");e.appendChild(p)}
+if(player[0]===r&&player[1]===c){var q=document.createElement("div");q.className="pl";e.appendChild(q)}
+}
+document.getElementById("cnt").textContent="Moves: "+moves;
+}
+function move(dir){
+if(done)return;
+var dr=dir==="u"?-1:dir==="d"?1:0,dc=dir==="l"?-1:dir==="r"?1:0;
+var nr=player[0]+dr,nc=player[1]+dc,nk=k(nr,nc);
+if(walls[nk])return;
+var snap={p:player.slice(),b:JSON.parse(JSON.stringify(boxes))};
+if(boxes[nk]){
+var br=nr+dr,bc=nc+dc,bk=k(br,bc);
+if(walls[bk]||boxes[bk])return;
+delete boxes[nk];boxes[bk]=1;
+}
+stack.push(snap);player=[nr,nc];moves++;draw();
+var all=true;for(var key in boxes){if(!goals[key])all=false}
+if(all){done=true;setTimeout(function(){document.getElementById("play").style.display="none";document.getElementById("win").style.display="block"},900)}
+}
+Array.prototype.forEach.call(document.querySelectorAll(".pad button"),function(b){b.onclick=function(){move(b.getAttribute("data-d"))}});
+document.addEventListener("keydown",function(e){var m={ArrowUp:"u",ArrowDown:"d",ArrowLeft:"l",ArrowRight:"r"}[e.key];if(m){e.preventDefault();move(m)}});
+document.getElementById("un").onclick=function(){if(done||!stack.length)return;var s=stack.pop();player=s.p;boxes=s.b;moves--;draw()};
+document.getElementById("rs").onclick=function(){if(!done){walls={};goals={};load()}};
+load();
+})();
+</script>
+<script>
+(function(){
+var dict={},ws="bald ball band bank bare bark barn base bath bean bear beat beef bell belt bend best bike bill bird bite blow blue boat body boil bold bolt bomb bond bone book boom boot bore born boss both bowl bulb bulk bull burn bush busy cafe cage cake call calm came camp cane cape card care cart case cash cast cave cell chap char chat chip city clap clay clip club coal coat code coil coin cold colt come cone cook cool cope copy cord core cork corn cost cosy cove crew crop cube cure curl cute dale dame damp dare dark dart dash data date dawn days dead deaf deal dear debt deck deed deem deep deer dent deny desk dial dice diet dine dirt disc dish dive dock does doll dome done door dose dove down drag draw drew drip drop drug drum dual duck duel duke dull dumb dune dusk dust duty each earn ease east easy edge else even ever evil exam face fact fade fail fair fake fall fame fare farm fast fate fear feat feed feel feet fell felt fern file fill film find fine fire firm fish fist five flag flat flaw fled flee flew flip flow foam fold folk fond font food fool foot ford fore fork form fort foul four free frog from fuel full fund fuse gain gale game gape gate gave gaze gear gift gill girl give glad glow glue goal goat gold golf gone good gown grab gram gray grew grey grid grim grin grip grow gulf gust hail hair half hall halt hand hang hard hare harm harp hate have hawk haze head heal heap hear heat heel heir held hell help hemp herb herd here hero hide high hike hill hilt hint hire hold hole holy home hood hook hope horn hose host hour huge hull hump hung hunt hurt hush idea idle inch into iron isle item jade jail jazz join joke jump jury just keen keep kept kick kill kind king kiss kite knee knew knit knob knot know lace lack lade laid lake lamb lame lamp land lane lard lark last late lawn lazy lead leaf leak lean leap left lend lens less lest liar lick life lift like lily lime limp line link lion list live load loaf loan lock lode loft lone long look loop lord lore lose loss lost loud love luck lump lung lure lush made maid mail main make male mall malt mane many mare mark mart mash mask mass mast mate maze mead meal mean meat meek meet melt memo mend menu mere mesh mess mild mile milk mill mind mine mint miss mist mite moan moat mock mode mold mole monk mood moon moor more moss most moth move much mule must mute myth nail name nape navy near neat neck need nest news next nice nine node none noon norm nose note noun oath obey odds okay once only onto opal open oral oval oven over pace pack pact page paid pail pain pair pale palm pane park part pass past path pave peak pear peat peck peel peer pest pick pier pile pill pine pink pint pipe plan play plea plod plot plow ploy plug plum plus poem poet pole poll pond pony pool poor pope pork port pose post pour pray prey prop pull pump pure push quit race rack raft rage raid rail rain rake ramp rang rank rare rash rate read real rear reef reel rely rent rest rice rich ride rife ring riot ripe rise risk road roam roar robe rock rode role roll roof rook room root rope rose rote rows ruin rule rung rush rust sack safe sage said sail sake sale salt same sand sane sang sank sash save scar seal seam seat sect seed seek seem seen seep self sell send sent sewn shed shin ship shoe shop shot show shut sick side sift sigh sign silk sill silt sing sink site size skim skin skip slab slam slap sled slew slid slim slip slot slow slug smug snag snap snow soak soap soar sock soda sofa soft soil sold sole some song soon soot sore sort soul soup sour spar spat spin spit spot spun spur stab star stay stem step stew stir stop stub such suit sulk sung sunk sure surf swan swap swim tack tact tail take tale talk tall tame tank tape tare task taut team tear teem tell tend tent term tern test text than that thaw them then they thin this tick tide tidy tied tier tile till tilt time tint tiny tire toad toil told toll tomb tone tool tops tore torn toss tour town trap tray tree trek trim trio trip trod trot true tube tuck tuft tune turf turn tusk twin type ugly undo unit upon urge used vain vale vane vary vase vast veil vein vent verb very vest veto vice view vine void volt vote wade wage wait wake walk wall wand want ward ware warm warn wart wary wash wasp wave wavy waxy weak wear weed week weep well went were west what when whim whip whom wide wife wild will wilt wind wine wing wink wipe wire wise wish with wolf womb wood wool word wore work worm worn wove wrap wren yard yarn yawn year yell yoga yolk your zeal zero zest zone".split(" ");ws.forEach(function(w){dict[w]=1});
+dict.cold=1;dict.warm=1;
+var chain=["cold"],done=false,lad=document.getElementById("ld"),msg=document.getElementById("lm"),inp=document.getElementById("la");
+function diff(a,b){var n=0;for(var i=0;i<4;i++)if(a[i]!==b[i])n++;return n}
+function rung(w,cls,hl){var d=document.createElement("div");d.className="lr "+cls;for(var i=0;i<4;i++){var s=document.createElement("span");s.textContent=w?w[i]:"";if(hl&&hl[i])s.className="ch";d.appendChild(s)}return d}
+function draw(){
+lad.innerHTML="";
+chain.forEach(function(w,i){
+var hl=null;if(i>0){hl=[];for(var k=0;k<4;k++)hl.push(w[k]!==chain[i-1][k])}
+lad.appendChild(rung(w,i===0?"end":"",hl));
+});
+var g=document.createElement("div");g.className="lgap";g.textContent="\u00b7 \u00b7 \u00b7";lad.appendChild(g);
+lad.appendChild(rung("warm","end"));
+}
+function go(){
+if(done)return;
+var w=inp.value.toLowerCase().replace(/[^a-z]/g,"");msg.textContent="";
+if(w.length!==4){msg.textContent="Every rung has four letters.";return}
+var last=chain[chain.length-1];
+if(diff(w,last)!==1){msg.textContent="Change exactly one letter, and keep the others where they are.";return}
+if(chain.indexOf(w)>-1){msg.textContent="That rung has been used already.";return}
+if(!dict[w]){msg.textContent="The ladder does not know that word.";return}
+chain.push(w);inp.value="";draw();
+if(w==="warm"){
+done=true;inp.disabled=true;document.getElementById("lg").disabled=true;document.getElementById("lu").disabled=true;
+msg.textContent="The ladder is climbed. Now, the presents.";
+setTimeout(function(){
+document.getElementById("ladder").style.display="none";
+document.getElementById("play").className="card show";
+window.scrollTo({top:0,behavior:"smooth"});
+},4000);
+}
+}
+document.getElementById("lg").onclick=go;
+inp.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+document.getElementById("lu").onclick=function(){if(!done&&chain.length>1){chain.pop();draw();msg.textContent=""}};
+draw();
+})();
+</script>
+</body>
+</html>
