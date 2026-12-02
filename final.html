@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Final Test</title>
+<style>
+:root{--bg:#f4efe6;--ink:#2a2622;--muted:#7a7068;--card:#fffaf0;--accent:#9a5b2e;--line:#d9cdb9;--miss:#d9d1c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181c;--ink:#ece6da;--muted:#9a948a;--card:#1e2328;--accent:#e0a86a;--line:#343b42;--miss:#2b3138}}
+:root[data-theme="dark"]{--bg:#15181c;--ink:#ece6da;--muted:#9a948a;--card:#1e2328;--accent:#e0a86a;--line:#343b42;--miss:#2b3138}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+main{max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+.count{display:flex;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.key{width:2.4rem;height:2.4rem;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.95rem}
+.key.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+h1{font-weight:normal;letter-spacing:.3em;text-transform:uppercase;font-size:1rem;text-align:center;color:var(--muted);margin:0 0 2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.5rem}
+.verse{font-style:italic;text-align:center;margin:0 0 1.25rem}
+.stage{display:none}
+.stage.show{display:block;animation:fi 1.2s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button{font-family:inherit;font-size:1rem;padding:.55rem 1.1rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;touch-action:manipulation}
+button.g{background:none;color:var(--muted);border-color:var(--line)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:.5rem;justify-content:center;margin-top:.9rem;flex-wrap:wrap}
+.msg{min-height:1.5rem;text-align:center;color:var(--muted);font-style:italic;margin-top:.8rem}
+.cnt{text-align:center;color:var(--muted);font-size:.9rem}
+/* rolling gift */
+#rb{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;max-width:20rem;margin:1rem auto}
+.rc{aspect-ratio:1/1;border-radius:6px;background:#232830;position:relative;display:flex;align-items:center;justify-content:center}
+.rc.w{background:#4a505c}
+.rc.t::before{content:"";position:absolute;inset:14%;border:2px dashed #5fd68a;border-radius:50%}
+.rc.t span{font-size:1.1rem;color:#5fd68a;opacity:.9;font-family:Arial,sans-serif}
+.cube{position:absolute;inset:12%;border-radius:8px;background:linear-gradient(135deg,#f2c98a,#e0a86a);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#2a1f12;font-family:Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#net{display:grid;grid-template-columns:repeat(3,2.6rem);grid-template-rows:repeat(4,2.6rem);gap:3px;justify-content:center;margin:1rem auto .2rem}
+#net div{border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-size:1.2rem;position:relative;background:var(--bg)}
+#net div small{position:absolute;top:1px;left:3px;font-size:.5rem;color:var(--muted);letter-spacing:.05em}
+#net .top{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,3.4rem);gap:.4rem;justify-content:center;margin-top:.8rem}
+.pad button{font-family:Arial,sans-serif;font-size:1.2rem;padding:.6rem 0;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink)}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+/* thin ice */
+#ib{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:21rem;margin:1rem auto;touch-action:manipulation}
+.ic{aspect-ratio:1/1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-size:1.15rem;font-weight:bold;cursor:pointer;user-select:none;-webkit-user-select:none;background:#6f93ad;color:#0b1c2a}
+.ic.o{background:#1c2430;cursor:default}
+.ic.f{background:#e0a86a;color:#2a1f12}
+.ic.x{background:#b04a4a;color:#fff}
+.n1{color:#6fb8ff}.n2{color:#5fd68a}.n3{color:#ff8a8a}.n4{color:#b394ff}.n5{color:#ffb35f}.n6{color:#5fe0d6}.n7{color:#fff}.n8{color:#aaa}
+/* lock */
+#code{width:11rem;text-align:center;font-size:1.3rem;letter-spacing:.25em;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit}
+/* countdown + weather */
+.wish{text-align:center;font-size:1.5rem;margin:0 0 .3rem}
+.sub{text-align:center;color:var(--muted);margin:0 0 1.2rem}
+#cd{display:flex;gap:.6rem;justify-content:center;margin:.5rem 0 .3rem}
+#cd div{min-width:3.6rem;text-align:center;border:1px solid var(--line);border-radius:10px;padding:.5rem .2rem;background:var(--bg)}
+#cd b{display:block;font-family:Arial,sans-serif;font-size:1.7rem;font-weight:normal;color:var(--accent)}
+#cd span{font-family:Arial,sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.until{text-align:center;color:var(--muted);font-size:.95rem;margin:0 0 1.6rem}
+.wx{border-top:1px solid var(--line);padding-top:1.4rem}
+.wx h2{font-weight:normal;letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;text-align:center;color:var(--muted);margin:0 0 .2rem}
+.wx .loc{text-align:center;margin:0 0 .8rem;font-size:1.05rem}
+.wx .sum{text-align:center;font-style:italic;margin:0 0 1rem}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
+.day{text-align:center;border:1px solid var(--line);border-radius:10px;padding:.55rem .15rem;background:var(--bg);font-family:Arial,sans-serif}
+.day .d{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.day .dn{font-size:.95rem;margin-bottom:.2rem}
+.day svg{width:2.6rem;height:2.6rem;display:block;margin:.1rem auto}
+.day .hi{font-size:1rem}
+.day .lo{font-size:.9rem;color:var(--muted)}
+.wx .note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:.8rem}
+</style>
+</head>
+<body>
+<main>
+<div class="count" aria-label="Keys found"><div class="key on">1</div><div class="key on">2</div><div class="key on">3</div><div class="key on">4</div><div class="key on">5</div><div class="key on">6</div></div>
+<h1>The Final Test</h1>
+
+<div class="card stage show" id="roll">
+<p class="verse">A gift sits on a board of frost, and each of its six faces carries a mark.<br>It cannot slide, only roll, one square at a time.<br>Carry it to the glowing square so that the right mark faces the sky.</p>
+<div id="rb"></div>
+<div id="net"></div>
+<div class="cnt" id="rcnt"></div>
+<div class="pad"><button class="u" data-d="u" aria-label="Roll up">&#9650;</button><button class="l" data-d="l" aria-label="Roll left">&#9664;</button><button class="d" data-d="d" aria-label="Roll down">&#9660;</button><button class="r" data-d="r" aria-label="Roll right">&#9654;</button></div>
+<div class="row"><button class="g" id="ru">Undo</button><button class="g" id="rr">Begin again</button></div>
+<div class="msg" id="rm"></div>
+</div>
+
+<div class="card stage" id="ice">
+<p class="verse">A frozen lake lies before you, and ten cracks lurk beneath its surface.<br>Each number tells how many of its eight neighbours hide a crack.<br>Step on every safe square, and never on a crack. Nothing here needs a guess.</p>
+<div id="ib"></div>
+<div class="row"><button id="im">Mode: step</button><button class="g" id="ir">Begin again</button></div>
+<div class="msg" id="imsg"></div>
+</div>
+
+<div class="card stage" id="lock">
+<p class="verse">Six keys, found in the order you climbed.<br>But this door was hung by someone<br>who always walked home the other way.<br>Read your six as they would,<br>and the lock will turn.</p>
+<div class="row"><input id="code" inputmode="text" maxlength="12" autocomplete="off" aria-label="The code"><button id="go">Open</button></div>
+<div class="msg" id="lmsg"></div>
+</div>
+
+<div class="card stage" id="done">
+<p class="wish">Happy Birthday, Zoe! <svg viewBox="0 0 64 64" width="1.35em" height="1.35em" style="vertical-align:-.25em" aria-label="party popper" role="img"><path d="M6 58 L20 20 L44 44 Z" fill="#ffd27a"/><path d="M14 40 L24 50 M10 50 L16 56" stroke="#e0a86a" stroke-width="3" stroke-linecap="round" fill="none"/><g fill="none" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M30 16 q5 -8 10 -2"/><path d="M46 28 q8 -3 11 4"/><path d="M36 8 v-4"/><path d="M52 14 l4 -3"/></g><g fill="#e0a86a"><circle cx="48" cy="10" r="2.6"/><circle cx="58" cy="42" r="2.6"/><circle cx="28" cy="6" r="2.2"/><circle cx="54" cy="52" r="2.2"/></g></svg></p>
+<p class="sub">The countdown has begun.</p>
+<div id="cd"><div><b id="cdd">--</b><span>days</span></div><div><b id="cdh">--</b><span>hours</span></div><div><b id="cdm">--</b><span>mins</span></div><div><b id="cds">--</b><span>secs</span></div></div>
+<p class="until" id="until"></p>
+<div class="wx">
+<h2>The days ahead</h2>
+<p class="sum">Cold, bright and mostly clear: frosty mornings near &minus;5&deg;, and afternoons of 4&deg; to 6&deg;.</p>
+<div class="days" id="days"></div>
+<p class="note">Forecast as of 1 December. Temperatures in &deg;C.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+function show(id){Array.prototype.forEach.call(document.querySelectorAll(".stage"),function(s){s.className="card stage"});var e=document.getElementById(id);e.className="card stage show";window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- The Rolling Gift ---------- */
+var R=5,C=6,WALLS={"0,1":1,"0,2":1,"0,3":1,"1,2":1,"1,3":1,"2,3":1,"3,1":1,"3,4":1,"4,2":1};
+var TR=0,TC=5,WANT=2,SYM=["\u2605","\u2665","\u25c6","\u25cf","\u25b2","\u25a0"];
+var pos,o,hist,rdone=false;
+var rb=document.getElementById("rb"),rcells=[];
+for(var i=0;i<R*C;i++){var d=document.createElement("div");rcells.push(d);rb.appendChild(d)}
+var net=document.getElementById("net"),ncells=[];
+[["","N",""],["W","T","E"],["","S",""],["","B",""]].forEach(function(row){row.forEach(function(l){var d=document.createElement("div");if(l){d.innerHTML="<small>"+l+"</small><span></span>"}ncells[l]=d;if(!l){d.style.visibility="hidden"}net.appendChild(d)})});
+function rollO(o,d){var t=o[0],b=o[1],n=o[2],s=o[3],e=o[4],w=o[5];
+if(d==="r")return[w,e,n,s,t,b];if(d==="l")return[e,w,n,s,b,t];if(d==="u")return[s,n,t,b,e,w];return[n,s,b,t,e,w]}
+function rdraw(){
+for(var r=0;r<R;r++)for(var c=0;c<C;c++){
+var k=r+","+c,e=rcells[r*C+c];
+e.className="rc"+(WALLS[k]?" w":"")+(r===TR&&c===TC?" t":"");
+e.innerHTML=(r===TR&&c===TC)?"<span>"+SYM[WANT]+"</span>":"";
+if(pos[0]===r&&pos[1]===c){var cu=document.createElement("div");cu.className="cube";cu.textContent=SYM[o[0]];e.appendChild(cu)}
+}
+var map={T:0,B:1,N:2,S:3,E:4,W:5};
+for(var l in map){var el=ncells[l];el.querySelector("span").textContent=SYM[o[map[l]]];el.className=l==="T"?"top":""}
+document.getElementById("rcnt").textContent="Rolls: "+hist.length;
+}
+function rinit(){pos=[4,0];o=[0,1,2,3,4,5];hist=[];rdraw();document.getElementById("rm").textContent=""}
+function rmove(d){
+if(rdone)return;
+var nr=pos[0]+(d==="d"?1:d==="u"?-1:0),nc=pos[1]+(d==="r"?1:d==="l"?-1:0);
+if(nr<0||nc<0||nr>=R||nc>=C||WALLS[nr+","+nc])return;
+hist.push({p:pos.slice(),o:o.slice()});
+pos=[nr,nc];o=rollO(o,d);rdraw();
+if(nr===TR&&nc===TC&&o[0]===WANT){
+rdone=true;
+Array.prototype.forEach.call(document.querySelectorAll("#roll button"),function(b){b.disabled=true});
+document.getElementById("rm").textContent="The gift has arrived. Now, the lake.";
+setTimeout(function(){show("ice")},4000);
+}
+}
+Array.prototype.forEach.call(document.querySelectorAll("#roll .pad button"),function(b){b.onclick=function(){rmove(b.getAttribute("data-d"))}});
+document.addEventListener("keydown",function(e){
+var m={ArrowUp:"u",ArrowDown:"d",ArrowLeft:"l",ArrowRight:"r"}[e.key];
+if(m&&document.getElementById("roll").className.indexOf("show")>-1){e.preventDefault();rmove(m)}
+});
+document.getElementById("ru").onclick=function(){if(rdone||!hist.length)return;var h=hist.pop();pos=h.p;o=h.o;rdraw()};
+document.getElementById("rr").onclick=function(){if(!rdone)rinit()};
+rinit();
+
+/* ---------- Thin Ice ---------- */
+var G=["11000000","*1000011","1100012*","011113*3","12*11**2","*2111221","12110122","01*101**"],N=8;
+var mine={},num=[],ireveal,iflag,imode="step",idone=false,ilock=false;
+for(var y=0;y<N;y++){num.push([]);for(var x=0;x<N;x++){var ch=G[y].charAt(x);if(ch==="*"){mine[y+","+x]=1;num[y].push(-1)}else{num[y].push(+ch)}}}
+var ib=document.getElementById("ib"),icells=[],imsg=document.getElementById("imsg");
+for(var q=0;q<N*N;q++){(function(q){var d=document.createElement("div");d.className="ic";d.onclick=function(){itap(Math.floor(q/N),q%N)};icells.push(d);ib.appendChild(d)})(q)}
+function cascade(r,c){
+var st=[[r,c]];
+while(st.length){
+var p=st.pop(),k=p[0]+","+p[1];
+if(ireveal[k]||mine[k])continue;
+ireveal[k]=1;delete iflag[k];
+if(num[p[0]][p[1]]===0){for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){var nr=p[0]+dr,nc=p[1]+dc;if((dr||dc)&&nr>=0&&nc>=0&&nr<N&&nc<N)st.push([nr,nc])}}
+}
+}
+function idraw(){
+for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+var k=r+","+c,e=icells[r*N+c];
+if(ireveal[k]){var v=num[r][c];e.className="ic o"+(v?" n"+v:"");e.textContent=v||""}
+else{e.className="ic"+(iflag[k]?" f":"");e.textContent=iflag[k]?"\u2691":""}
+}
+}
+function iinit(){ireveal={};iflag={};idone=false;ilock=false;cascade(0,4);imsg.textContent="";idraw()}
+function itap(r,c){
+if(idone||ilock)return;
+var k=r+","+c;
+if(ireveal[k])return;
+if(imode==="mark"){if(iflag[k])delete iflag[k];else iflag[k]=1;idraw();return}
+if(iflag[k])return;
+if(mine[k]){
+ilock=true;icells[r*N+c].className="ic x";icells[r*N+c].textContent="\u2715";
+imsg.textContent="The ice gave way. The lake freezes over again.";
+setTimeout(iinit,1600);return;
+}
+cascade(r,c);idraw();
+var n=0;for(var kk in ireveal)n++;
+if(n===N*N-10){
+idone=true;imsg.textContent="The lake is safe to cross. Now, the lock.";
+document.getElementById("im").disabled=true;document.getElementById("ir").disabled=true;
+setTimeout(function(){show("lock")},4000);
+}
+}
+document.getElementById("im").onclick=function(){if(idone)return;imode=imode==="step"?"mark":"step";this.textContent="Mode: "+imode};
+document.getElementById("ir").onclick=function(){if(!idone&&!ilock)iinit()};
+iinit();
+
+/* ---------- The lock ---------- */
+var good=atob("MDIxMjI2");
+function check(){
+var v=document.getElementById("code").value.replace(/[^0-9]/g,"");
+if(!v)return;
+if(v===good){show("done");startClock()}
+else{document.getElementById("lmsg").textContent="The lock stays shut. Think about which way they walked."}
+}
+document.getElementById("go").onclick=check;
+document.getElementById("code").addEventListener("keydown",function(e){if(e.key==="Enter")check()});
+
+/* ---------- Countdown (UK time: GMT in December) ---------- */
+var TARGET=Date.UTC(2026,11,2,16,55,0),clock=null;
+function pad(n){return n<10?"0"+n:""+n}
+function tick(){
+var diff=Math.floor((TARGET-Date.now())/1000);
+if(diff<=0){
+document.getElementById("cd").style.display="none";
+document.getElementById("until").textContent="It is time.";
+if(clock){clearInterval(clock);clock=null}
+return;
+}
+document.getElementById("cdd").textContent=Math.floor(diff/86400);
+document.getElementById("cdh").textContent=pad(Math.floor(diff%86400/3600));
+document.getElementById("cdm").textContent=pad(Math.floor(diff%3600/60));
+document.getElementById("cds").textContent=pad(diff%60);
+}
+function startClock(){tick();if(!clock)clock=setInterval(tick,1000)}
+
+/* ---------- Weather (snapshot from 1 December) ---------- */
+var SUN='<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#ffd27a" stroke-width="4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="60"/><line x1="4" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="60" y2="32"/><line x1="12" y1="12" x2="18" y2="18"/><line x1="46" y1="46" x2="52" y2="52"/><line x1="12" y1="52" x2="18" y2="46"/><line x1="46" y1="18" x2="52" y2="12"/></g><circle cx="32" cy="32" r="12" fill="#ffd27a"/></svg>';
+var CLOUD='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 46h30a10 10 0 0 0 1-20 14 14 0 0 0-27-3 11 11 0 0 0-4 23z" fill="#c9d1dc"/></svg>';
+var W=[["Wed","2",SUN,5,-5],["Thu","3",CLOUD,5,-5],["Fri","4",SUN,5,-5],["Sat","5",SUN,6,-4],["Sun","6",SUN,4,-5]];
+var days=document.getElementById("days");
+W.forEach(function(w){
+var d=document.createElement("div");d.className="day";
+d.innerHTML='<div class="d">'+w[0]+'</div><div class="dn">'+w[1]+'</div>'+w[2]+'<div class="hi">'+w[3]+'&deg;</div><div class="lo">'+String(w[4]).replace("-","&minus;")+'&deg;</div>';
+days.appendChild(d);
+});
+})();
+</script>
+</body>
+</html>
